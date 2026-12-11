@@ -41,10 +41,10 @@ export default function GitHubActivity() {
 
   return <section className="section github-section" id="github" aria-labelledby="github-title">
     <div className="container">
-      <div className="section-heading horizontal">
+      <Reveal className="section-heading horizontal">
         <div><p className="eyebrow">ALWAYS BUILDING</p><h2 id="github-title">A look behind the code.</h2><p className="section-description">Projects, experiments, and the learning in between.</p></div>
         <a className="button secondary" href={profile.github} target="_blank" rel="noreferrer"><Github size={18} />Explore my GitHub</a>
-      </div>
+      </Reveal>
       {state.loading ? <div className="github-loading" role="status"><span className="skeleton" /><span className="skeleton" /><span>Loading public GitHub activity…</span></div> : <>
         {state.events ? <Reveal className="activity-card" variant="feature">
           <div className="activity-heading"><div><h3>Recent public activity</h3><p>Last 30 days · {eventCount} public {eventCount === 1 ? 'event' : 'events'} in the recent feed</p></div><Github size={26} /></div>
@@ -53,7 +53,7 @@ export default function GitHubActivity() {
           </div>
           <div className="activity-caption"><span>{days[0].date} — {days[29].date}</span><a href={`${profile.github}?tab=overview`} target="_blank" rel="noreferrer">Full contribution history</a></div>
         </Reveal> : <div className="api-error" role="status">GitHub activity is temporarily unavailable. You can still explore my profile.</div>}
-        {repos ? <div className="repo-grid">{repos.length ? repos.map((repo, i) => <Reveal as="a" variant="repository" delay={i * 0.06} className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}>
+        {repos ? <div className="repo-grid">{repos.length ? repos.map((repo, i) => <Reveal as="a" variant="repository" delay={i * 0.12} className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}>
           <div className="repo-title"><BookOpen size={18} /><h3>{repo.name}</h3></div>
           <p>{repo.description || 'A public project from my GitHub workspace.'}</p>
           <div className="repo-meta"><span>{repo.language || 'Repository'}</span><span><Star size={14} />{repo.stargazers_count}</span><span><GitFork size={14} />{repo.forks_count}</span></div>

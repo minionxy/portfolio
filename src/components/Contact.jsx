@@ -58,7 +58,7 @@ export default function Contact() {
 
   return <section className="section contact-section" id="contact" aria-labelledby="contact-title">
     <div className="container contact-grid">
-      <div>
+      <Reveal>
         <p className="eyebrow">LET’S CONNECT</p>
         <h2 id="contact-title">Good things start<br />with a conversation<span className="accent">.</span></h2>
         <p className="section-description">Have an opportunity, an interesting problem, or an idea to explore? I’d love to hear about it.</p>
@@ -70,8 +70,8 @@ export default function Contact() {
           <a href={`mailto:${profile.email}`} aria-label="Email Gautham"><Mail size={20} /></a>
         </div>
         <p className="location-note">Based in {profile.location}</p>
-      </div>
-      <Reveal as="form" className="contact-form" variant="feature" onSubmit={submit} noValidate>
+      </Reveal>
+      <Reveal as="form" className="contact-form" variant="feature" delay={0.12} onSubmit={submit} noValidate>
         <h3>Tell me what you have in mind.</h3>
         <p className="form-intro">{endpoint ? 'Send a message directly using this form.' : 'Write a message and prepare an email draft.'}</p>
         <div className="form-row">

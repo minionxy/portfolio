@@ -140,24 +140,46 @@ test('GitHub failures show retry and keep the portfolio usable', async ({ page }
   await expect(page.locator('.repo-card')).toHaveCount(1);
 });
 
-test('desktop scroll reveals visibly animate and replay', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('./');
-  const card = page.locator('.skill-card').first();
-  async function reveal() {
-    await card.evaluate(el => scrollTo(0, el.getBoundingClientRect().top + scrollY - 220));
-    await page.waitForFunction(() => {
-      const opacity = Number(getComputedStyle(document.querySelector('.skill-card')).opacity);
-      return opacity > 0 && opacity < 0.98;
-    });
-    await expect.poll(() => card.evaluate(el => Number(getComputedStyle(el).opacity))).toBe(1);
-  }
-  await reveal();
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect.poll(() => card.evaluate(el => Number(getComputedStyle(el).opacity))).toBe(0);
-  await reveal();
-});
+for (const width of [390, 1440]) {
+  test(`cards pop into the viewport without hovering and replay at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('./');
+    await page.mouse.move(0, 0);
+    async function checkPop(selector) {
+      // A neighboring section can already be visible on a tall desktop viewport.
+      // Start outside the viewport so this check observes a fresh entrance.
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await expect.poll(() => page.locator(selector).first().evaluate(el => Number(getComputedStyle(el).opacity))).toBeLessThan(0.01);
+      const frames = await page.evaluate(async selector => {
+        const card = document.querySelector(selector);
+        scrollTo({ top: card.getBoundingClientRect().top + scrollY - 220, behavior: 'instant' });
+        const frames = [];
+        const start = performance.now();
+        while (performance.now() - start < 1000) {
+          await new Promise(requestAnimationFrame);
+          const style = getComputedStyle(card);
+          const matrix = new DOMMatrixReadOnly(style.transform);
+          frames.push({ opacity: Number(style.opacity), scale: matrix.a, y: matrix.f });
+        }
+        return frames;
+      }, selector);
+      expect(frames.some(frame => frame.opacity > 0 && frame.scale < 0.98 && frame.y > 5), selector).toBe(true);
+      expect(frames.at(-1).scale).toBeCloseTo(1, 2);
+      expect(frames.at(-1).y).toBeCloseTo(0, 1);
+      expect(frames.at(-1).opacity).toBe(1);
+    }
+    for (const selector of ['.interest-card', '.project-grid > div', '.skill-card', '.certificate', '.repo-card', '.contact-form']) {
+      await checkPop(selector);
+    }
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(() => page.locator('.skill-card').first().evaluate(el => Number(getComputedStyle(el).opacity))).toBe(0);
+    await checkPop('.skill-card');
+    await page.goto('./#/projects/steth-ai');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Steth.AI');
+    await checkPop('.case-module');
+  });
+}
 
 test('desktop accessibility and reduced-motion content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -168,5 +190,10 @@ test('desktop accessibility and reduced-motion content', async ({ page }) => {
     await page.waitForTimeout(400);
     const result = await new AxeBuilder({ page }).include(`#${id}`).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(result.violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }))).toEqual([]);
+    const movingCards = await page.locator(`#${id} .interest-card, #${id} .skill-card, #${id} .project-grid > div, #${id} .contact-form`).evaluateAll(cards => cards.filter(card => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(card).transform);
+      return matrix.a !== 1 || matrix.f !== 0;
+    }).length);
+    expect(movingCards).toBe(0);
   }
 });

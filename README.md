@@ -26,7 +26,7 @@ The production output is `dist/`. Do not open the source `index.html` directly i
 
 - Responsive floating navigation with mobile menu and active section highlighting.
 - Locally bundled fonts, optimized WebP images, reduced-motion support, and replayable scroll reveals.
-- Card-specific entrances, short staggered sequences, subtle desktop hover elevation, and keyboard focus highlights. Touchscreens avoid hover movement; reduced-motion settings use short fades without translation or scaling.
+- Cards pop into view on scroll: a visible scale-up and upward spring motion, with 100–140 ms staggered entrances and a gentle settle. Sections trigger inside the viewport and replay when revisited on desktop and mobile. Desktop hover elevation and keyboard focus highlights remain; reduced-motion settings use short fades without translation or scaling.
 - Four verified projects with category filters and individual case studies.
 - All eleven skill categories, education, certifications, and achievements.
 - Resume preview and PDF download.

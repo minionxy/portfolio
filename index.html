@@ -11,32 +11,13 @@
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-    <style>
-        @font-face {
-            font-family: 'Poppins';
-            src: local('Poppins Regular'), local('Poppins-Regular'),
-                url('poppins-regular.woff2') format('woff2'),
-                url('poppins-regular.woff') format('woff');
-            font-weight: 400;
-        }
-
-        @font-face {
-            font-family: 'Poppins';
-            src: local('Poppins Bold'), local('Poppins-Bold'),
-                url('poppins-bold.woff2') format('woff2'),
-                url('poppins-bold.woff') format('woff');
-            font-weight: 700;
-        }
-    </style>
-
-    <script defer src="script.js"></script>
 </head>
 
 <body>
 
-<header class="navigation" data-aos="fade-down">
-    <nav>
-        <a class="logo" href="#">GK</a>
+<header class="navigation">
+    <nav aria-label="Main navigation">
+        <a class="logo" href="#home">GK</a>
         <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -57,11 +38,11 @@
         </div>
     </div>
     <div class="hero-image">
-        <img src="gautham2.jpeg" alt="Gautham Krishna">
+        <img src="gautham2.jpeg" alt="Gautham Krishna" width="960" height="1280">
     </div>
 </section>
 
-<section class="about" id="about" data-aos="fade-right">
+<section class="about" id="about" data-aos="fade-up">
     <div class="about-content">
         <h2>About Me</h2>
         <p>
@@ -79,7 +60,7 @@
     </div>
 </section>
 
-<section class="skills" id="skills" data-aos="fade-left">
+<section class="skills" id="skills" data-aos="fade-up">
     <h2>My Skills</h2>
     <div class="skill-list">
         <div class="skill" data-aos="zoom-in">
@@ -218,13 +199,20 @@
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({ duration: 1000, once: true });
+if (window.AOS) {
+    AOS.init({
+        duration: 700,
+        once: true,
+        disable: () => window.innerWidth < 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+    document.documentElement.classList.add('aos-ready');
+}
 /* Smooth scrolling */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
     });
 });

@@ -6,17 +6,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gautham Krishna - Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261211-animations">
+    <script defer src="animations.js?v=20261211-animations"></script>
 
 </head>
 
 <body>
 
 <header class="navigation">
-    <nav aria-label="Main navigation" data-aos="fade-down">
+    <nav aria-label="Main navigation" data-animate="fade-down">
         <a class="logo" href="#home">GK</a>
         <ul>
             <li><a href="#home">Home</a></li>
@@ -28,8 +26,8 @@
     </nav>
 </header>
 
-<section class="hero" id="home" data-aos="fade-up">
-    <div class="hero-content">
+<section class="hero" id="home">
+    <div class="hero-content" data-animate="fade-up">
         <h1>Hello, I'm Gautham Krishna</h1>
         <h2>A Passionate Web Developer</h2>
         <p>Crafting digital experiences with precision and creativity.</p>
@@ -37,13 +35,13 @@
             <a href="gauthamresume.pdf" download class="btn btn-primary">Download CV</a>
         </div>
     </div>
-    <div class="hero-image">
+    <div class="hero-image" data-animate="zoom-in">
         <img src="gautham2.jpeg" alt="Gautham Krishna" width="960" height="1280">
     </div>
 </section>
 
-<section class="about" id="about" data-aos="fade-up">
-    <div class="about-content">
+<section class="about" id="about">
+    <div class="about-content" data-animate="fade-right">
         <h2>About Me</h2>
         <p>
             Hello! I'm Gautham Krishna R, a Master of Computer Applications (MCA) student at FISAT Angamaly.
@@ -60,72 +58,72 @@
     </div>
 </section>
 
-<section class="skills" id="skills" data-aos="fade-up">
-    <h2>My Skills</h2>
+<section class="skills" id="skills">
+    <h2 data-animate="fade-up">My Skills</h2>
     <div class="skill-list">
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Programming Languages</h3>
             <p>Python, Java, C, C++, PHP, JavaScript</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Front-End Development</h3>
             <p>HTML5, CSS3, JavaScript, React.js, Bootstrap</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Back-End Development</h3>
             <p>Python Flask, Node.js, Express.js, PHP, REST APIs</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Databases</h3>
             <p>SQL, MySQL, MongoDB, SQLite</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Artificial Intelligence &amp; Machine Learning</h3>
             <p>Machine Learning, Deep Learning, Computer Vision, CNN, YOLO, Natural Language Processing, Prompt Engineering</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Data Science &amp; Analytics</h3>
             <p>NumPy, Pandas, Matplotlib, Scikit-learn, Data Preprocessing, Feature Extraction</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>IoT &amp; Embedded Systems</h3>
             <p>ESP32, Arduino IDE, Sensor Integration, Real-Time Data Processing</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>AI Data Annotation</h3>
             <p>Image Annotation, Bounding Boxes, Data Labeling, Classification, Annotation Quality Assurance</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Tools &amp; Technologies</h3>
             <p>Git, GitHub, VS Code, Google Colab, Jupyter Notebook, Roboflow, Microsoft Azure</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Deployment &amp; Hosting</h3>
             <p>GitHub Pages, Netlify</p>
         </div>
-        <div class="skill" data-aos="zoom-in">
+        <div class="skill" data-animate="zoom-in">
             <h3>Core Competencies</h3>
             <p>Data Structures &amp; Algorithms, Object-Oriented Programming, Software Development, Debugging, Problem-Solving</p>
         </div>
     </div>
 </section>
 
-<section class="projects" id="projects" data-aos="zoom-in">
-    <h2>My Projects</h2>
+<section class="projects" id="projects">
+    <h2 data-animate="zoom-in">My Projects</h2>
     <div class="project-grid">
-        <div class="project" data-aos="flip-left">
+        <div class="project" data-animate="flip-left">
             <img src="project1.png">
             <h3>PURE HARVEST</h3>
             <p>Pure Harvest is a web application and android project helping farmers and customers efficiently.</p>
         </div>
 
-        <div class="project" data-aos="flip-left">
+        <div class="project" data-animate="flip-left">
             <img src="Project2.png">
             <h3>DEPARTMENT FEST MANAGEMENT SYSTEM</h3>
             <p>Department fest management system is an event handling web based application using html,css and javascript.</p>
         </div>
 
-        <div class="project" data-aos="flip-left">
+        <div class="project" data-animate="flip-left">
             <img src="project3.png">
             <h3>MICROORGANISM DETECTION SYSTEM USING YOLOV7</h3>
             <p>
@@ -136,7 +134,7 @@
             </p>
         </div>
 
-        <div class="project" data-aos="flip-left">
+        <div class="project" data-animate="flip-left">
             <img src="project4.png" alt="Steth.AI smart stethoscope">
             <h3>Steth.AI – AI-Integrated Smart Stethoscope</h3>
             <p>
@@ -149,7 +147,7 @@
     </div>
 </section>
 
-<section class="contact" id="contact" data-aos="fade-up">
+<section class="contact" id="contact" data-animate="fade-up">
     <h2>Contact Me</h2>
     <p>Feel free to reach out for collaborations or inquiries.</p>
 
@@ -197,16 +195,7 @@
     <p>© 2023 Gautham Krishna. All rights reserved.</p>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-if (window.AOS) {
-    AOS.init({
-        duration: 1000,
-        once: true,
-        disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    });
-    document.documentElement.classList.add('aos-ready');
-}
 /* Smooth scrolling */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {

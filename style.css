@@ -363,13 +363,6 @@ footer {
     padding: 24px var(--page-gutter);
 }
 
-/* ===== Animation + Button Additions ===== */
-
-html:not(.aos-ready) [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-}
-
 .project-buttons {
     display: flex;
     justify-content: center;
@@ -451,13 +444,5 @@ html:not(.aos-ready) [data-aos] {
 
     .btn-submit {
         width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    [data-aos] {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
     }
 }

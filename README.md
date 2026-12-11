@@ -57,6 +57,8 @@ Manage delivery settings, allowed domains, spam protection, and recipient verifi
 
 The application requests public repositories and up to 100 recent public events from GitHub's REST API, without a token. The 30-day visualization is explicitly public-event activity, **not** a full contribution count or a fabricated heatmap. A link opens the full contribution history on GitHub. Rate limits and unavailable requests show a retry state without blocking the rest of the site. Successful results are cached in memory for ten minutes.
 
+The repository cards show the four most recently updated eligible repositories. Forks, archived repositories, and names in `profile.hiddenRepositories` in `src/data.js` are excluded. The hidden list currently contains `daamu` and `damuu`; the next recent repositories fill their places automatically.
+
 ## Validation
 
 ```sh

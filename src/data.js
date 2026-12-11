@@ -4,6 +4,7 @@ export const profile = {
   location: 'Kottayam, Kerala, India',
   github: 'https://github.com/minionxy',
   githubUser: 'minionxy',
+  hiddenRepositories: ['daamu', 'damuu'],
   linkedin: 'https://www.linkedin.com/in/gauthamkrishnar2210/',
   resume: 'gauthamresume.pdf',
 };

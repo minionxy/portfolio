@@ -34,7 +34,7 @@ export default function GitHubActivity() {
     return () => { active = false; clearTimeout(timeout); controller.abort(); };
   }, [retry]);
 
-  const repos = state.repos?.filter(repo => !repo.fork && !repo.archived).slice(0, 4);
+  const repos = state.repos?.filter(repo => !repo.fork && !repo.archived && !profile.hiddenRepositories.includes(repo.name.toLowerCase())).slice(0, 4);
   const days = activityDays(state.events || []);
   const eventCount = days.reduce((sum, day) => sum + day.count, 0);
 

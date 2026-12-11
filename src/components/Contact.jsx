@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Mail, Check, Copy, Send, LoaderCircle } from 'lucide-react';
 import { profile } from '../data';
 import { emailDraft, validateContact } from '../utils';
+import { Reveal } from './UI';
 
 const configuredEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT ?? 'https://formspree.io/f/xjyrykzb';
 const endpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(configuredEndpoint) ? configuredEndpoint : '';
@@ -70,7 +71,7 @@ export default function Contact() {
         </div>
         <p className="location-note">Based in {profile.location}</p>
       </div>
-      <form className="contact-form" onSubmit={submit} noValidate>
+      <Reveal as="form" className="contact-form" variant="feature" onSubmit={submit} noValidate>
         <h3>Tell me what you have in mind.</h3>
         <p className="form-intro">{endpoint ? 'Send a message directly using this form.' : 'Write a message and prepare an email draft.'}</p>
         <div className="form-row">
@@ -88,7 +89,7 @@ export default function Contact() {
         <button className="button primary" disabled={status.type === 'sending'} type="submit">{status.type === 'sending' ? <LoaderCircle size={17} className="spin" /> : <Send size={17} />}{endpoint ? (status.type === 'sending' ? 'Sending…' : 'Send message') : 'Prepare email draft'}</button>
         <div className={`form-status ${status.type}`} role="status" aria-live="polite">{status.text}</div>
         {draft && <a className="button secondary" href={draft}><Mail size={17} />Open email app</a>}
-      </form>
+      </Reveal>
     </div>
   </section>;
 }

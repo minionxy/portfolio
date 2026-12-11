@@ -120,13 +120,11 @@ p { line-height: 1.8; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .project-grid > div { height: 100%; }
 .project-card { border: 1px solid #e2e8f0; background: white; border-radius: 16px; overflow: hidden; height: 100%; transition: box-shadow .3s, transform .3s; display: flex; flex-direction: column; }
-.project-card:hover { box-shadow: 0 16px 35px #0f172a0a; transform: translateY(-4px); }
 .project-image-stage { aspect-ratio: 1.8; overflow: hidden; background: #e9edf7; padding: 30px 30px 0; display: flex; align-items: flex-start; }
 .project-steth-ai .project-image-stage { background: #e1f1ed; }
 .project-pure-harvest .project-image-stage { background: #eaf1e3; }
 .project-department-fest .project-image-stage { background: #e9e5f4; }
 .project-image-stage img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 1px solid #0000000a; border-radius: 8px 8px 0 0; box-shadow: 0 6px 20px #0f172a16; transition: transform .5s; }
-.project-card:hover .project-image-stage img { transform: scale(1.035); }
 .project-content { padding: 27px 28px 24px; display: flex; flex: 1; flex-direction: column; }
 .project-label { display: flex; justify-content: space-between; gap: 12px; color: #64748b; font-family: var(--font-mono); font-size: .75rem; margin-bottom: 13px; }
 .project-label span { flex-shrink: 0; }
@@ -146,7 +144,6 @@ p { line-height: 1.8; }
 .skill-card { padding: 24px; background: white; border: 1px solid #e2e8f0; border-radius: 12px; }
 .skill-heading { display: flex; align-items: center; gap: 12px; }
 .skill-heading img { object-fit: contain; flex-shrink: 0; transition: transform .25s; }
-.skill-card:hover .skill-heading img { transform: translateY(-3px) rotate(-5deg); }
 .skill-heading h3 { font-size: .9375rem; letter-spacing: -.02em; line-height: 1.4; }
 .skill-card .tags { gap: 6px; margin-top: 18px; }
 .skill-card .tags li { border: 0; background: #f1f5f9; color: #475569; font-size: .75rem; padding: 5px 8px; }
@@ -193,7 +190,6 @@ p { line-height: 1.8; }
 .activity-caption a { color: #4f46e5; }
 .repo-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-top: 20px; }
 .repo-card { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; transition: border-color .2s, transform .2s; display: flex; flex-direction: column; }
-.repo-card:hover { border-color: #a5b4fc; transform: translateY(-3px); }
 .repo-title { display: flex; gap: 9px; color: #4f46e5; align-items: start; }
 .repo-title h3 { font-size: .8125rem; overflow-wrap: anywhere; line-height: 1.5; }
 .repo-title svg { margin-top: 2px; }
@@ -276,6 +272,35 @@ p { line-height: 1.8; }
 .footer-links { display: flex; gap: 18px; color: #64748b; }
 .footer-links a { padding: 5px; }
 .footer-links a:hover { color: #4f46e5; }
+
+/* Card interactions compose with Framer Motion's entrance transforms. */
+.portrait-card, .interest-card, .project-card, .skill-card, .certificate, .repo-card, .activity-card, .contact-form {
+  transition: translate 260ms cubic-bezier(.22, 1, .36, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+.interest-icon, .certificate-icon, .timeline-dot, .achievement > svg, .project-links .text-link svg {
+  transition: transform 260ms cubic-bezier(.22, 1, .36, 1), color 260ms ease, background-color 260ms ease;
+}
+.project-card:focus-within, .repo-card:focus-visible {
+  border-color: #a5b4fc;
+  box-shadow: 0 10px 28px #4f46e512;
+}
+.contact-form:focus-within { border-color: #a5b4fc; box-shadow: 0 8px 30px #4f46e50d; }
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-card:hover { translate: 0 -3px; box-shadow: 0 22px 55px #0f172a14; }
+  .interest-card:hover { translate: 0 -3px; box-shadow: 0 10px 25px #0f172a0a; }
+  .interest-card:hover .interest-icon { transform: translateY(-2px); }
+  .project-card:hover { translate: 0 -5px; border-color: #c7d2fe; box-shadow: 0 16px 35px #0f172a12; }
+  .project-card:hover .project-image-stage img { transform: scale(1.025); }
+  .project-card:hover .project-links .text-link svg { transform: translate(2px, -2px); }
+  .skill-card:hover { translate: 0 -3px; border-color: #c7d2fe; box-shadow: 0 8px 24px #4f46e50a; }
+  .skill-card:hover .skill-heading img { transform: translateY(-2px) scale(1.06); }
+  .certificate:hover { translate: 2px 0; border-color: #c7d2fe; box-shadow: 0 5px 18px #0f172a06; }
+  .certificate:hover .certificate-icon { background: #eef2ff; color: #4f46e5; }
+  .timeline-item:hover .timeline-dot { transform: scale(1.15); }
+  .achievement:hover > svg { transform: translateY(-2px); }
+  .repo-card:hover { translate: 0 -3px; border-color: #a5b4fc; box-shadow: 0 10px 25px #0f172a0a; }
+}
 
 @media (max-width: 1050px) {
   .hero-grid { gap: 40px; }
@@ -391,4 +416,9 @@ p { line-height: 1.8; }
   .button, .project-card, .project-image-stage img, .repo-card, .skill-heading img { transition: none; }
   .button:hover, .project-card:hover, .project-card:hover .project-image-stage img, .repo-card:hover, .skill-card:hover .skill-heading img { transform: none; }
   .spin { animation: none; }
+  .portrait-card, .interest-card, .project-card, .skill-card, .certificate, .repo-card, .activity-card, .contact-form,
+  .interest-icon, .certificate-icon, .timeline-dot, .achievement > svg, .project-links .text-link svg { transition: none; }
+  .portrait-card:hover, .interest-card:hover, .project-card:hover, .skill-card:hover, .certificate:hover, .repo-card:hover { translate: none; }
+  .interest-card:hover .interest-icon, .timeline-item:hover .timeline-dot, .achievement:hover > svg,
+  .project-card:hover .project-links .text-link svg { transform: none; }
 }

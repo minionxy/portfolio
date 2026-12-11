@@ -92,7 +92,7 @@ export const skills = [
 ];
 
 export const education = [
-  { degree: 'Master of Computer Applications', institution: 'FISAT, Angamaly', period: '2024 — 2026', result: 'CGPA 8.12', label: 'MCA' },
+  { degree: 'Master of Computer Applications', institution: 'FISAT, Angamaly', period: '2024 — 2026', result: 'CGPA 8.24', label: 'MCA' },
   { degree: 'Bachelor of Computer Applications', institution: 'BVM Holy Cross College, Cherpunkal', period: '2021 — 2024', result: 'CGPA 7.58', label: 'BCA' },
 ];
 

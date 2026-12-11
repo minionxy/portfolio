@@ -16,7 +16,7 @@
 <body>
 
 <header class="navigation">
-    <nav aria-label="Main navigation">
+    <nav aria-label="Main navigation" data-aos="fade-down">
         <a class="logo" href="#home">GK</a>
         <ul>
             <li><a href="#home">Home</a></li>
@@ -201,9 +201,9 @@
 <script>
 if (window.AOS) {
     AOS.init({
-        duration: 700,
+        duration: 1000,
         once: true,
-        disable: () => window.innerWidth < 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
     document.documentElement.classList.add('aos-ready');
 }

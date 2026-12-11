@@ -43,6 +43,53 @@ test('project filters, case-study deep links, and resume work', async ({ page, r
   expect(pdf.headers()['content-type']).toContain('application/pdf');
 });
 
+for (const width of [320, 768, 1440]) {
+  test(`report-based case studies open from cards and fit at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const cases = [
+      { slug: 'microorganism-detection', title: 'Microorganism Detection System', module: 'Email reporting', detail: 'EmailLog records reference detections', result: '>92%' },
+      { slug: 'steth-ai', title: 'Steth.AI', module: 'Doctor review and feedback', detail: 'March 2026', result: '20 / 20' },
+      { slug: 'pure-harvest', title: 'Pure Harvest', module: 'Farmer workspace', detail: 'Separate catalogs, connected orders.' },
+      { slug: 'department-fest', title: 'Department Fest Management', module: 'Result publishing', detail: 'Coding Duo, Neon Football, Social Network, and Zapped' },
+    ];
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const item of cases) {
+      await page.goto('./#/#projects');
+      await page.locator('.project-card').getByRole('link', { name: item.title, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`/projects/${item.slug}$`));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(item.title);
+      await expect(page.locator('.case-study')).toContainText(item.detail);
+      await expect(page.locator('.case-module')).toHaveCount(4);
+      await expect(page.getByRole('heading', { name: item.module, exact: true })).toHaveCount(1);
+      if (item.result) await expect(page.locator('.case-metrics')).toContainText(item.result);
+      else await expect(page.locator('.case-metrics')).toHaveCount(0);
+      for (const selector of ['.case-facts', '.architecture-section', '.case-module-grid', '.case-results', '.case-source']) {
+        await page.locator(selector).scrollIntoViewIfNeeded();
+        await page.waitForTimeout(300);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        if (width === 1440 && ['.case-module-grid', '.case-results'].includes(selector)) {
+          const result = await new AxeBuilder({ page }).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+          expect(result.violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }))).toEqual([]);
+        }
+      }
+      await expect(page.getByRole('heading', { name: 'Where it can go next.' })).toBeVisible();
+      expect(await page.locator('.case-screenshot img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      if (item.slug === 'steth-ai' && [320, 1440].includes(width)) {
+        await page.locator('.case-module-grid').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(300);
+        await page.screenshot({ path: `test-results/case-study-${width}.png` });
+      }
+      await page.reload();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(item.title);
+      await page.locator('.next-project a').click();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(cases[(cases.indexOf(item) + 1) % cases.length].title);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
 test('mobile menu is keyboard accessible and closes on selection', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
